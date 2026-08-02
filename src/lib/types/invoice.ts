@@ -8,7 +8,7 @@
  * | 항목 (relation → items)    | Relation  | items: InvoiceItem[]              | items DB에서 항목명/수량/단가 조회 |
  * | 총금액                     | Number    | totalAmount                       | Notion 상 통화 포맷(₩)은 표시용, API 원본은 숫자 |
  * | 유효기간                   | Date      | validUntil (ISO string)           |      |
- * | 상태                       | Select    | status: 'draft' \| 'published'    | 실제 Select 옵션 전체가 아직 확인되지 않아 '대기' → draft, 그 외 값 → published로 임시 매핑(Task 006에서 실제 옵션 확인 후 재검증 필요) |
+ * | 상태                       | Status(Select 아님) | status: 'draft' \| 'published' | 실제 옵션은 대기/거절/승인 3가지(Task 006에서 API로 확인). "승인"만 published, 나머지(대기/거절/미확인 옵션)는 모두 draft로 매핑(화이트리스트, fail-safe) |
  * | (속성 없음)                | -         | managerName?: string              | 실제 Notion invoices DB에 담당자 속성이 없어 optional. 속성이 추가되면 필수 전환 검토 |
  *
  * items DB: 항목명 → name, 수량 → quantity, 단가 → unitPrice
