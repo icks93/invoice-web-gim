@@ -7,7 +7,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        <Container>
+        <Container size="md">
           <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               견적서 웹 뷰어
