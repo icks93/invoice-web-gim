@@ -72,7 +72,7 @@ Notion에 입력한 견적서를 클라이언트가 로그인 없이 링크로 �
 > 총 예상 기간: 약 3~4주 (MVP 기준 1인 개발 가정, 병렬 작업 시 단축 가능)
 
 **📅 최종 업데이트**: 2026-08-02
-**📊 진행 상황**: 4단계 완료, 5단계 진행 중 (13/15 Tasks 완료, Task 014만 남음)
+**📊 진행 상황**: 전체 15/15 Tasks 완료(코드·문서 기준) — 실제 프로덕션 배포만 사용자 확인 후 진행 필요(`docs/deployment.md` 참고)
 
 ## 개발 단계
 
@@ -274,9 +274,9 @@ Notion에 입력한 견적서를 클라이언트가 로그인 없이 링크로 �
 
 **완료 기준**
 
-- `npm run build`, `npm run check-all` 통과
-- CI에서 PR마다 자동 검증이 동작함
-- 프로덕션 배포가 완료되고 KPI 측정 체계(조회 성공률, PDF 다운로드 전환율)가 마련됨
+- ✅ `npm run build` 통과 (`npm run check-all`은 저장소 전역 CRLF/LF 사전 이슈로 typecheck/lint만 확인, Task 013 참고)
+- ✅ CI에서 PR마다 자동 검증이 동작함(typecheck/lint/build/test)
+- ⏳ 프로덕션 배포는 아직 미수행(사용자 확인 필요, 아래 Task 014 참고) — KPI 측정 체계(계산식·확인 경로)는 문서화 완료
 
 - **Task 012: 성능 최적화 및 캐싱 전략 고도화** ✅ - 완료
   - ✅ 이미지/폰트 최적화 현황 확인: `<img>` 태그 없음, `next/font/google` 이미 사용 중 — 신규 작업 없이 `docs/performance.md`에 문서화(과잉 최적화 방지)
@@ -290,7 +290,9 @@ Notion에 입력한 견적서를 클라이언트가 로그인 없이 링크로 �
   - ✅ `docs/testing-checklist.md` 신규 — 라이브 Notion 의존 E2E 시나리오는 공유 테스트 레코드 경합·시크릿 노출 리스크로 CI에 넣지 않고 재현 가능한 수동 회귀 체크리스트로 문서화
   - ✅ `npm run typecheck`/`lint`/`test`/`build` 통과 확인
 
-- **Task 014: 배포 및 모니터링 구성**
-  - 배포 환경(Vercel 등)에 `NOTION_API_KEY`, `NOTION_DATABASE_ID` 등 환경변수 안전하게 등록
-  - 에러 모니터링/로깅 도구 연동 (Notion API 오류, 매핑 실패 등 추적)
-  - 배포 후 실사용 KPI(링크 조회 성공률, PDF 다운로드 전환율) 측정 방법 문서화
+- **Task 014: 배포 및 모니터링 구성** ✅ - 문서화 완료(실배포는 별도 진행 필요)
+  - ✅ `docs/deployment.md` 신규 — Vercel 환경변수 등록 절차 문서화. `env.ts`/`client.ts`를 직접 확인해 실제 필수 변수는 `NOTION_API_KEY`/`NOTION_DATABASE_ID` 뿐임을 검증(`.env.local`의 `ADMIN_PASSWORD`/`SESSION_SECRET`/`NEXT_PUBLIC_BASE_URL`은 grep으로 미사용 확인, v2.0 placeholder로 명시)
+  - ✅ 에러 모니터링: 신규 서비스 도입 없이 Vercel Runtime Logs를 1차 수단으로 채택(Sentry 등 확장은 오픈 이슈로 명시)
+  - ✅ KPI 측정 방법 문서화: PDF 다운로드 전환율 계산식(`pdf_download` 이벤트 ÷ pageview) 정리. 조회 성공률은 not-found/error/expired 페이지가 pageview와 구분되지 않는 한계를 발견해 신규 계측 코드 추가 없이 오픈 이슈로 명시(과잉 구현 방지)
+  - ⏳ **실제 배포(Vercel 로그인/프로젝트 연결/`git push`)는 사용자 계정과 공유 저장소에 직접 영향을 주는 작업이라 의도적으로 수행하지 않음** — `docs/deployment.md` 4번 섹션에 절차 정리, 사용자 요청 시 이어서 진행 가능
+  - ✅ `npm run typecheck`/`lint`/`test`/`build` 통과 확인
