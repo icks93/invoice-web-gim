@@ -42,7 +42,7 @@ Notion에 입력한 견적서를 클라이언트가 로그인 없이 링크로 �
 
 ## 현재 상태 메모
 
-- Next.js 15.5.3 App Router + Turbopack, React 19.1.0, TailwindCSS v4 + shadcn/ui(new-york) 스타터 기반으로 초기화됨.
+- Next.js 15.5.3 App Router + Turbopack, React 19.1.0, TailwindCSS v4 + shadcn/ui(new-york) 스타터 기반으로 초기화됨. (2026-08-02: Next.js 16.2.12, React 19.2.8로 업그레이드 — ESLint flat config를 `eslint-config-next/core-web-vitals`+`/typescript` 네이티브 export 방식으로 전환, `next dev`/`next build`에서 `--turbopack` 플래그 제거(v16부터 기본값), 그 외 코드 변경 없음)
 - `Header`/`Footer`/`MainNav`/`MobileNav`/`ThemeToggle` 등 공통 레이아웃 골격과 홈(`src/app/page.tsx`)이 견적서 뷰어 서비스에 맞게 정리되어 있음 (로그인/회원가입 페이지, 마케팅 랜딩 섹션은 Out of Scope로 이미 제거됨).
 - `src/lib/env.ts`의 Zod 기반 환경변수 스키마에 `NOTION_API_KEY`, `NOTION_DATABASE_ID`가 **optional 필드로** 추가됨 (Notion 미연동 상태에서도 `env.parse` 성공 — 3단계에서 필수 전환 검토).
 - `/invoices/[id]` 라우트(`page.tsx`/`loading.tsx`/`not-found.tsx`), `/invoices` 인덱스(홈으로 `redirect`), `src/lib/types/invoice.ts`, `src/lib/notion/`(`client.ts`/`mapper.ts` 스텁, `errors.ts`)가 1단계에서 생성 완료됨.
