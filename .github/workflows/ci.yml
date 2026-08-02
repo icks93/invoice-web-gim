@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run lint
+
+      # npm run format:check(check-all에 포함)는 현재 저장소 전역 CRLF/LF 사전 이슈(Task001부터 존재,
+      # 58개 파일, 이번 작업 범위 밖)로 항상 실패해 CI에서는 제외한다. 별도로 정리되면 check-all로 교체할 것.
+      - run: npm run build
+
+      - run: npm test
