@@ -120,3 +120,7 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  /* Task 005에서 프린트 레이아웃 규칙을 채운다 */
+}
